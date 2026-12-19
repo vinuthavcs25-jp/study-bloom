@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBloom | Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">
+    <svg viewBox="0 0 100 100" width="32" height="32">
+        <path d="M12 35 Q31 27 49 42 L49 78 Q29 63 12 72 Z"
+              fill="#A78BFA"/>
+        <path d="M88 35 Q69 27 51 42 L51 78 Q71 63 88 72 Z"
+              fill="#8B5CF6"/>
+        <path d="M50 42 V79" stroke="#E9D5FF" stroke-width="2"/>
+        <path d="M50 40 C36 28 43 15 50 9 C58 18 65 29 50 40Z"
+              fill="#34D399"/>
+        <path d="M49 34 C34 34 30 25 31 19 C42 19 49 25 49 34Z"
+              fill="#A7F3D0"/>
+        <path d="M51 34 C66 34 70 25 69 19 C58 19 51 25 51 34Z"
+              fill="#34D399"/>
+    </svg>
+</span>
+            <span>StudyBloom</span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <button class="nav-btn active" onclick="showPage('dashboard', this)">⌂ Dashboard</button>
+        <button class="nav-btn" onclick="showPage('tasks', this)">✓ My Tasks</button>
+        <button class="nav-btn" onclick="showPage('exams', this)">▣ Exam Planner</button>
+        <button class="nav-btn" onclick="showPage('timetable', this)">▦ Timetable</button>
+
+        <p class="menu-label">STUDY TOOLS</p>
+
+        <button class="nav-btn" onclick="showPage('pomodoro', this)">◷ Focus Timer</button>
+        <button class="nav-btn" onclick="showPage('resources', this)">▤ Resources</button>
+        <button class="nav-btn" onclick="showPage('assistant', this)">✧ AI Assistant</button>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Keep growing ✨</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <span class="small-text">YOUR PERSONAL LEARNING SPACE</span>
+                <h2>Study Dashboard</h2>
+            </div>
+            <div class="top-date" id="todayDate"></div>
+        </div>
+
+        <section id="dashboard" class="page">
+            <div class="welcome">
+                <div>
+                    <span class="tag">YOUR STUDY JOURNEY</span>
+                    <h1>Welcome back, Student! 👋</h1>
+                    <p>Small steps every day lead to big achievements.</p>
+                </div>
+                <div class="welcome-icon">🌙</div>
+            </div>
+
+            <h3 class="section-title">Your Overview</h3>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>📚 Total Tasks</span>
+                    <h2 id="taskCount">0</h2>
+                    <small>Tasks added</small>
+                </div>
+                <div class="stat-card">
+                    <span>✓ Completed</span>
+                    <h2 id="completedCount">0</h2>
+                    <small>Tasks finished</small>
+                </div>
+                <div class="stat-card">
+                    <span>🔥 Study Streak</span>
+                    <h2 id="streak">1 Day</h2>
+                    <small>Keep it going</small>
+                </div>
+                <div class="stat-card">
+                    <span>🎯 Upcoming Exams</span>
+                    <h2 id="examCount">0</h2>
+                    <small>Exams planned</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>📌 Quick Actions</h3>
+                    <p>What would you like to do today?</p>
+                    <button class="primary-btn" onclick="showPage('tasks')">+ Add Study Task</button>
+                    <button class="secondary-btn" onclick="showPage('timetable')">Create Timetable</button>
+                </div>
+
+                <div class="panel">
+                    <h3>🌱 Daily Motivation</h3>
+                    <p class="quote">"Success is the sum of small efforts repeated day in and day out."</p>
+                    <small>Stay focused. You've got this!</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks" class="page hidden">
+            <div class="panel">
+                <h2>✓ My Study Tasks</h2>
+                <p>Organize your daily learning goals.</p>
+                <div class="input-row">
+                    <input id="taskInput" placeholder="Enter your study task...">
+                    <button class="primary-btn" onclick="addTask()">Add Task +</button>
+                </div>
+                <ul id="taskList" class="item-list"></ul>
+            </div>
+        </section>
+
+        <section id="exams" class="page hidden">
+            <div class="panel">
+                <h2>▣ Exam Planner</h2>
+                <p>Keep track of your upcoming examinations.</p>
+                <div class="input-row">
+                    <input id="examInput" placeholder="Exam name">
+                    <input id="examDate" type="date">
+                    <button class="primary-btn" onclick="addExam()">Add Exam</button>
+                </div>
+                <ul id="examList" class="item-list"></ul>
+            </div>
+        </section>
+
+        <section id="timetable" class="page hidden">
+            <div class="panel">
+                <h2>▦ Automatic Timetable</h2>
+                <p>Enter your subjects separated by commas.</p>
+                <div class="input-row">
+                    <input id="subjectInput" placeholder="Java, Python, DBMS">
+                    <button class="primary-btn" onclick="generateTimetable()">Generate</button>
+                </div>
+                <ul id="timetableList" class="item-list"></ul>
+            </div>
+        </section>
+
+        <section id="pomodoro" class="page hidden">
+            <div class="panel timer-panel">
+                <span class="tag">FOCUS MODE</span>
+                <h2>◷ Pomodoro Timer</h2>
+                <p>Focus on one task at a time.</p>
+                <div class="timer-circle">
+                    <h1 id="timer">25:00</h1>
+                    <small>MINUTES</small>
+                </div>
+                <button class="primary-btn" onclick="startTimer()">Start Focus</button>
+                <button class="secondary-btn" onclick="resetTimer()">Reset</button>
+            </div>
+        </section>
+
+        <section id="resources" class="page hidden">
+            <div class="panel">
+                <h2>▤ Learning Resources</h2>
+                <p>Explore useful websites to improve your skills.</p>
+                <div class="resource-grid">
+                    <a href="https://dev.java/" target="_blank">☕ Java Learning <span>Explore Java</span></a>
+                    <a href="https://developer.mozilla.org/" target="_blank">💻 MDN Web Docs <span>Web Development</span></a>
+                    <a href="https://www.khanacademy.org/" target="_blank">📖 Khan Academy <span>Learn subjects</span></a>
+                    <a href="https://www.geeksforgeeks.org/" target="_blank">🧠 GeeksforGeeks <span>Programming practice</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="assistant" class="page hidden">
+            <div class="panel">
+                <h2>✧ AI Study Assistant</h2>
+                <p>Your study companion for helpful learning tips.</p>
+                <div class="chat-box">
+                    <div class="bot-message">
+                        Hello! 👋 I'm your StudyBloom demo assistant. How can I help you study today?
+                    </div>
+                    <div id="answer"></div>
+                </div>
+                <div class="input-row">
+                    <input id="question" placeholder="Ask your study question...">
+                    <button class="primary-btn" onclick="askAssistant()">Send</button>
+                </div>
+                <small class="muted">Demo mode – live AI connection is not enabled.</small>
+            </div>
+        </section>
+
+        <footer>Made with ♥ StudyBloom | Learn • Plan • Grow</footer>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
